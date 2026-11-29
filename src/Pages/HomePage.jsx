@@ -14,9 +14,9 @@ export default function HomePage() {
       <Hero />
       <Visitors />
       <Services />
-      <Licenses />
+      {/* <Licenses /> */}
       <BusinessWithUs />
-      <Statistics />
+      {/* <Statistics /> */}
       <JoinOurTeam />
       <Testimonials />
       <AffiliationRibbon />
