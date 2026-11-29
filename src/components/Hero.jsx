@@ -138,9 +138,9 @@ const Hero = () => {
         </div>
       </div>
 
-      <h2 className="hero-fade-up relative z-10 text-yellow-500 text-center font-semibold text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl pb-4 sm:pb-6 px-4 tracking-wide">
+      {/* <h2 className="hero-fade-up relative z-10 text-yellow-500 text-center font-semibold text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl pb-4 sm:pb-6 px-4 tracking-wide">
         Proudly Serving in Georgia, North Carolina, and Virginia
-      </h2>
+      </h2> */}
     </section>
   );
 };
