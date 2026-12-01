@@ -11,9 +11,11 @@ import {
 } from "@heroicons/react/24/outline";
 import { Link } from "react-router-dom";
 
-// Google Fonts
+// Google Font
 const FontsStyle = () => (
-  <style dangerouslySetInnerHTML={{ __html: `
+  <style
+    dangerouslySetInnerHTML={{
+      __html: `
     @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap");
 
     body {
@@ -23,7 +25,9 @@ const FontsStyle = () => (
     .font-playfair {
       font-family: "Playfair Display", serif;
     }
-  ` }} />
+  `,
+    }}
+  />
 );
 
 const AboutUs = () => {
