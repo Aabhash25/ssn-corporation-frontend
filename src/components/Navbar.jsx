@@ -574,10 +574,12 @@ const ModernNavbar = () => {
             <Link
               key={link.name}
               to={link.to}
-              className={`whitespace-nowrap hover:text-yellow-400 transition-colors ${
-                link.name === "Gallery"
-                  ? "text-yellow-400 border border-yellow-500/50 px-2 lg:px-3 py-0.5 rounded-full hover:bg-yellow-500/10 hover:text-yellow-300"
-                  : ""
+              className={`whitespace-nowrap transition-colors ${
+                link.name === "Request a Proposal"
+                  ? "bg-yellow-400 text-gray-900 px-3 xl:px-4 py-1 xl:py-1.5 rounded-md shadow-sm hover:bg-yellow-300"
+                  : link.name === "Gallery"
+                    ? "text-yellow-400 border border-yellow-500/50 px-2 lg:px-3 py-0.5 rounded-full hover:bg-yellow-500/10 hover:text-yellow-300"
+                    : "hover:text-yellow-400"
               }`}
             >
               {link.name}
@@ -946,10 +948,12 @@ const ModernNavbar = () => {
               <Link
                 key={link.name}
                 to={link.to}
-                className={`text-sm hover:text-yellow-400 transition-colors ${
-                  link.name === "Gallery"
-                    ? "text-yellow-400 font-semibold"
-                    : "text-white"
+                className={`text-sm transition-colors ${
+                  link.name === "Request a Proposal"
+                    ? "self-start bg-yellow-400 text-gray-900 font-semibold px-3 py-1.5 rounded-md hover:bg-yellow-300"
+                    : link.name === "Gallery"
+                      ? "text-yellow-400 font-semibold hover:text-yellow-400"
+                      : "text-white hover:text-yellow-400"
                 }`}
                 onClick={closeAllMenus}
               >

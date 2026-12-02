@@ -9,6 +9,18 @@ import Navbar from "./components/Navbar";
 import ScrollToTop from "./components/ScrollToTop";
 import Footer from "./components/Footer";
 import Seo from "./components/Seo";
+import ContactPopup from "./components/ContactPopup";
+
+// Pages that show the small "Get a Free Quote" popup.
+// Add or remove a page here.
+const CONTACT_POPUP_PAGES = [
+  "/structural-engineering",
+  "/land-planning",
+  "/geotechnical-engineering",
+  "/material-testing",
+  "/stormwater-management-drainage-engineering",
+  "/tenant-fit-outs",
+];
 
 export default function Layout() {
   const matches = useMatches();
@@ -17,6 +29,10 @@ export default function Layout() {
   const isNavigating = navigation.state !== "idle";
 
   const seo = [...matches].reverse().find((m) => m.handle?.seo)?.handle.seo;
+
+  // Ignore a trailing slash, e.g. "/land-planning/"
+  const cleanPath = pathname.replace(/\/+$/, "") || "/";
+  const showContactPopup = CONTACT_POPUP_PAGES.includes(cleanPath);
 
   return (
     <>
@@ -35,6 +51,9 @@ export default function Layout() {
       <ScrollToTop />
       <Outlet />
       <Footer />
+
+      {/* key={cleanPath}: the popup appears again on each of these pages */}
+      {showContactPopup && <ContactPopup key={cleanPath} title="Get a Free Quote" />}
     </>
   );
 }
