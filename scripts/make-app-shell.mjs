@@ -10,7 +10,7 @@ const outDir = process.env.BUILD_DIR || "dist";
 const source = readFileSync(`${outDir}/index.html`, "utf8");
 
 const html = source
-  // empty the pre-rendered page (and its hydration data) out of #root s
+  // empty the pre-rendered page (and its hydration data) out of #root 
   .replace(
     /<div id="root"[^>]*>[\s\S]*?<\/div>(?=\s*<script>window\.__VITE_REACT_SSG_HASH__)/,
     '<div id="root"></div>',
