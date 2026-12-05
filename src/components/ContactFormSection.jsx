@@ -7,7 +7,7 @@ import ContactForm from "./ContactForm";
  * Props:
  *  - title, description: the text content
  *  - formTitle: heading shown at the top of the form card in the split
- *               layout (default "Send Us a Message"; pass null to hide)
+ *               layout (default "Talk to an Engineer"; pass null to hide)
  *  - layout:  "stacked" (text above form, centered) or
  *             "split"   (form on the left, text on the right)
  *  - compact: use the smaller form
@@ -16,7 +16,7 @@ import ContactForm from "./ContactForm";
 const ContactFormSection = ({
   title,
   description,
-  formTitle = "Send Us a Message",
+  formTitle = "Talk to an Engineer",
   layout = "stacked",
   compact = false,
   className = "",

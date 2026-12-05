@@ -15,12 +15,16 @@ const initialValues = {
  *  - compact:    smaller padding, inputs and message box.
  *  - className:  classes for the outer wrapper. Defaults to the white card style.
  *  - onSuccess:  optional callback fired after a successful submit.
+ *  - submitLabel: text on the submit button (default "Request a Call Back").
+ *  - note:       small text shown under the button. Leave out to hide it.
  */
 const ContactForm = ({
-  title = "Send Us a Message",
+  title = "Talk to an Engineer",
   compact = false,
   className,
   onSuccess,
+  submitLabel = "Request a Call Back",
+  note,
 }) => {
   const [values, setValues] = useState(initialValues);
   const [loading, setLoading] = useState(false);
@@ -87,7 +91,7 @@ const ContactForm = ({
   return (
     <>
       {showSuccessModal && (
-        <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-[70]">
           <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-sm text-center">
             <h2 className="text-2xl font-playfair font-bold text-green-600 mb-3">
               Message Sent!
@@ -184,9 +188,19 @@ const ContactForm = ({
             {loading ? (
               <div className="w-6 h-6 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
             ) : (
-              "Send Message"
+              submitLabel
             )}
           </button>
+
+          {note && (
+            <p
+              className={`text-center text-gray-500 font-roboto ${
+                compact ? `${fullRow} text-xs -mt-1` : "text-sm"
+              }`}
+            >
+              {note}
+            </p>
+          )}
         </form>
       </div>
 

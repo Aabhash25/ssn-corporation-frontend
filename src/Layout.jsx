@@ -22,6 +22,9 @@ const CONTACT_POPUP_PAGES = [
   "/tenant-fit-outs",
 ];
 
+// Phone number for the "Call Us" button in the popup
+const CONTACT_PHONE = "(919) 703-0222";
+
 export default function Layout() {
   const matches = useMatches();
   const { pathname } = useLocation();
@@ -53,7 +56,13 @@ export default function Layout() {
       <Footer />
 
       {/* key={cleanPath}: the popup appears again on each of these pages */}
-      {showContactPopup && <ContactPopup key={cleanPath} title="Get a Free Quote" />}
+      {showContactPopup && (
+        <ContactPopup
+          key={cleanPath}
+          title="Talk to an Engineer"
+          phone={CONTACT_PHONE}
+        />
+      )}
     </>
   );
 }
