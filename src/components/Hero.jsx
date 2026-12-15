@@ -4,6 +4,8 @@ import { Link } from "react-router-dom";
 const slides = [
   {
     image: "/30.webp",
+    preview:
+      "data:image/webp;base64,UklGRhoBAABXRUJQVlA4IA4BAAAQBwCdASogABgAPsVQokunpKMhsAwA8BiJbACdMoR+MNF0aED+MVtX2Edt4aYM6v6ZyF6MRUP/aendhjfJOFcuAAD9xZQ3LVsDoXwnM+KYXen1RKtVw3jMH9DW9UrIlt/KujKFYcIbVKqNXRRBgUAgCQTpCsUW4Ay0YDWG8AjWu+g1orUrxUAZR8dpJ97+tDueRYDb34cOJlbuoA/CLTyojCB/y2yuxReT01qu9t5DHyJUcvxY2GDAZ4/50zRLaT6XnGk8xBzRU5liMkQW0fHHbBdePvMZJ1mu6sD0R7yEFEldZXliByynAOnXiFIXBGdVyD3zveT8p77vofnXbJWYglanpoLZOe3pSpsgAAA=",
     mobileImage: "/30-mobile.webp",
     headline: (
       <>
@@ -20,6 +22,8 @@ const slides = [
   },
   {
     image: "/21.webp",
+    preview:
+      "data:image/webp;base64,UklGRhIBAABXRUJQVlA4IAYBAADwBQCdASogABgAPtFco0yoJSMiMBgIAQAaCWYAnTNY/kNKVnBj6eN3qZ/RoM+beHjGpuQdceeOYAD2uauISJotnM9PfKFXOO82uPrPAq5UyUbB2LBo68JwO38YTnBuv7a75TNPgyXiisIBNUTcRUfBzJ/LDn1HkowHpcgoy8IggX3gz9xJbTBJ02Ixv9L6ilERNDpT3ZU+GuFeV+NfUK6Q4NuA5uZU4q2leoxZWNyNF0CdMlTjuIVliY3vhLfC7MTbSi+fEH3GHpAD8pzlqhUMHJ/kgYgploSoXXwKpSTv9w/lrgHCxR/QXXl1FyGali3YP7LGT+bW8IFt3RWBmj9nink/sgAA",
     mobileImage: "/21-mobile.webp",
     headline: (
       <>
@@ -36,6 +40,8 @@ const slides = [
   },
   {
     image: "/MorissvileGarden3.webp",
+    preview:
+      "data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAACQBQCdASogABgAPtFYo0uoJSMhsAgBABoJQBOmasTkYypKQLE3zH6uBTV0V51pc/eruYjgWAD0cET0N6i1YTVpladtuKi8QiCyFu2oJGn674qoqsxN37bDeGyPItpx/XXVYx3B9ATiIEeZR/T1mSpBezMDLZ1AFEuedc1CFTl9imWxWyT8GWWM0wRw5TRc/fgRiR5EqDfaCTSiUJoE/KeyXVwOU4yCRyniIEqL885LlVUlB3mOK0o+ja15b7ATJ8EtFRkczvksoTVAnm5FL7KtzzegAAAA",
     mobileImage: "/MorissvileGarden3-mobile.webp",
     headline: (
       <>
@@ -78,6 +84,12 @@ const Hero = () => {
               fetchpriority={i === 0 ? "high" : "auto"}
               loading={i === 0 ? "eager" : "lazy"}
               decoding="async"
+              // tiny blurred copy, visible until the full image has arrived
+              style={{
+                backgroundImage: `url(${slide.preview})`,
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+              }}
               className={`absolute inset-0 w-full h-full object-cover brightness-75 transition-opacity duration-1000 ease-in-out ${
                 i === currentIndex ? "opacity-100" : "opacity-0"
               }`}
