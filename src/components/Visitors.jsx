@@ -81,6 +81,8 @@ const Visitors = () => {
               {/* Image + hover overlay (bigger) */}
               <div className="w-full h-80 sm:h-96 md:h-[28rem] relative overflow-hidden">
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src={card.img}
                   alt={card.title}
                   className="w-full h-full object-cover transform transition-transform duration-700 ease-out group-hover:scale-105 will-change-transform"

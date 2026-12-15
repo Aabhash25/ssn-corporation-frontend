@@ -37,6 +37,8 @@ export default function JoinOurTeam({
           {/* LEFT — IMAGE */}
           <div className="w-full h-64 sm:h-80 lg:h-[420px] rounded-2xl overflow-hidden shadow-lg">
             <img
+              loading="lazy"
+              decoding="async"
               src="./whoweare.webp"
               alt={imageAlt}
               className="w-full h-full object-cover transform hover:scale-105 transition duration-700"

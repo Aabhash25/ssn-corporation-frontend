@@ -151,6 +151,8 @@ const GalleryItem = ({ item, index }) => {
               >
                 {thumbSrc && (
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={thumbSrc}
                     alt={item.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -186,6 +188,8 @@ const GalleryItem = ({ item, index }) => {
                 style={{ aspectRatio: "16/9" }}
               >
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src={item.image}
                   alt={item.title}
                   className="w-full h-full object-cover"

@@ -17,6 +17,8 @@ const Footer = () => {
         {/* Company Info */}
         <div>
           <img
+            loading="lazy"
+            decoding="async"
             src="/logo.webp"
             alt="SSN Corporation Logo"
             className="h-16 sm:h-20 w-auto object-contain mb-4 sm:mb-6"

@@ -222,6 +222,8 @@ const Contractors = () => {
             transition={{ delay: 0.6 }}
           >
             <img
+              loading="lazy"
+              decoding="async"
               src="/contractor.webp"
               alt="Contracting Preview"
               className="w-full h-full object-cover"
@@ -285,6 +287,8 @@ const Contractors = () => {
                     {/* Card Image and Title Area */}
                     <div className="relative overflow-hidden flex-shrink-0">
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={service.image}
                         alt={service.title}
                         className="w-full h-48 object-cover transition-transform duration-700 group-hover:scale-110"
@@ -363,6 +367,8 @@ const Contractors = () => {
                 {/* Modal Header with Image */}
                 <div className="relative h-64">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={selectedService.image}
                     alt={selectedService.title}
                     className="w-full h-full object-cover"

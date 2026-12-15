@@ -264,6 +264,8 @@ const Engineers = () => {
             transition={{ delay: 0.6 }}
           >
             <img
+              loading="lazy"
+              decoding="async"
               src="/21.webp"
               alt="Engineering Preview"
               className="w-full h-full object-cover"
@@ -332,6 +334,8 @@ const Engineers = () => {
                   <div className="bg-gradient-to-br from-gray-50 to-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 h-full border border-gray-100 flex flex-col">
                     <div className="relative overflow-hidden flex-shrink-0">
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={service.image}
                         alt={service.title}
                         className="w-full h-48 object-cover transition-transform duration-700 group-hover:scale-110"
@@ -412,6 +416,8 @@ const Engineers = () => {
                   <div className="bg-gradient-to-br from-gray-50 to-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 h-full border border-gray-100 flex flex-col">
                     <div className="relative overflow-hidden flex-shrink-0">
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={speciality.image}
                         alt={speciality.title}
                         className="w-full h-48 object-cover transition-transform duration-700 group-hover:scale-110"
@@ -473,6 +479,8 @@ const Engineers = () => {
                 {/* Modal Header with Image */}
                 <div className="relative h-64 md:h-80">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={
                       selectedSpeciality
                         ? selectedSpeciality.image

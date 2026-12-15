@@ -39,6 +39,8 @@ const AboutSection = () => {
             <div className="relative h-80 lg:h-[500px] rounded-2xl overflow-hidden shadow-xl transform hover:scale-105 transition-transform duration-700">
               <div className="relative w-full h-full rounded-3xl overflow-hidden">
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src="https://plus.unsplash.com/premium_photo-1661373732193-ea19ebe7f51d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
                   alt="Stormwater Management and Drainage Engineering"
                   className="w-full h-full object-cover"

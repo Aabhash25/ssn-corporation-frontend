@@ -104,6 +104,8 @@ const Testimonials = () => {
                   {/* Client Info */}
                   <div className="flex items-center gap-4">
                     <img
+                      loading="lazy"
+                      decoding="async"
                       src={testimonial.avatar}
                       alt={testimonial.name}
                       className="w-12 h-12 rounded-full object-cover"

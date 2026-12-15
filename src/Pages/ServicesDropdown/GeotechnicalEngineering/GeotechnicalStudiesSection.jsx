@@ -24,6 +24,8 @@ const GeotechnicalStudiesSection = ({ geotechnicalStudiesData }) => {
         {/* Image Section */}
         <div className="relative h-64 md:h-80 overflow-hidden rounded-t-2xl">
           <img
+            loading="lazy"
+            decoding="async"
             src={service.image}
             alt={service.title}
             className="w-full h-full object-cover object-center"

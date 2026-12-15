@@ -202,6 +202,8 @@ const AboutUs = () => {
               className="relative group rounded-3xl overflow-hidden shadow-2xl h-[600px] hidden sm:block"
             >
               <img
+                loading="lazy"
+                decoding="async"
                 src="/about1.webp"
                 alt="Modern Construction Team"
                 className="w-full h-full object-cover transform group-hover:scale-105 transition duration-700 ease-out"
@@ -282,6 +284,8 @@ const AboutUs = () => {
               className="relative group rounded-3xl overflow-hidden shadow-2xl h-[600px] hidden sm:block"
             >
               <img
+                loading="lazy"
+                decoding="async"
                 src="/about8.webp"
                 alt="Modern Vision"
                 className="w-full h-full object-cover transform group-hover:scale-105 transition duration-700 ease-out"
@@ -370,6 +374,8 @@ const AboutUs = () => {
                   className="rounded-2xl overflow-hidden shadow-lg group relative h-full"
                 >
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={project.img}
                     alt={project.title}
                     className="w-full h-full object-cover transform group-hover:scale-105 transition duration-700"

@@ -195,6 +195,8 @@ const Slider = ({ services, reverse = false }) => {
               <div className="group relative bg-white rounded-2xl h-full shadow-lg border border-gray-200 overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-1">
                 <div className="w-full h-64 sm:h-72 relative overflow-hidden rounded-t-2xl">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={service.image}
                     alt={service.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"

@@ -248,6 +248,8 @@ const NewsDetail = () => {
               {news.image2 && (
                 <div className="w-full overflow-hidden rounded-xl shadow-lg">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={news.image2}
                     alt={`${news.title} image 2`}
                     className="w-full h-auto object-cover"

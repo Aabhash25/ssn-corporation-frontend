@@ -168,6 +168,8 @@ Includes detailed drawings, specifications, equipment sizing, and coordination w
                     <div className="absolute -inset-3 bg-gradient-to-r from-yellow-400/10 to-blue-400/10 rounded-3xl blur opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                     <div className="relative overflow-hidden rounded-2xl shadow-2xl transition-all duration-500 group-hover:shadow-3xl">
                       <motion.img
+                        loading="lazy"
+                        decoding="async"
                         src={service.image}
                         alt={service.title}
                         className="w-full h-[28rem] md:h-[34rem] object-cover transform transition-transform duration-700 group-hover:scale-105"

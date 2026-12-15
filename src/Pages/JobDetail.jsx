@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useLoaderData, Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useLoaderData, useParams, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Head } from "vite-react-ssg";
 import { buildJobSeo } from "../utils/jobSeo";
@@ -254,7 +254,38 @@ const ApplyForm = ({
 // ─── Component ────────────────────────────────────────────────────────────────
 
 function JobDetail() {
-  const job = useLoaderData();
+  // The loader only has data saved at build time (null for newer jobs), so the
+  // live job is also fetched in the browser.
+  const loaderJob = useLoaderData();
+  const { id } = useParams();
+  const [live, setLive] = useState(null); // { id, job, failed }
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const load = async () => {
+      try {
+        const res = await fetch(`${import.meta.env.VITE_API_URL}jobs/${id}/`, {
+          cache: "no-store",
+          signal: controller.signal,
+        });
+        if (res.status === 404) return setLive({ id, job: null });
+        if (!res.ok) throw new Error(`Job request failed: ${res.status}`);
+        setLive({ id, job: await res.json() });
+      } catch (err) {
+        if (controller.signal.aborted) return;
+        console.error("Error fetching job:", err);
+        setLive({ id, failed: true }); // keep any build-time data
+      }
+    };
+
+    load();
+    return () => controller.abort();
+  }, [id]);
+
+  const fetched = live?.id === id ? live : null;
+  const job = fetched && !fetched.failed ? fetched.job : loaderJob;
+  const loading = !job && !fetched;
   const seo = job ? buildJobSeo(job) : null;
 
   const [submitting, setSubmitting] = useState(false);
@@ -398,7 +429,7 @@ function JobDetail() {
             {JSON.stringify(seo.jsonLd)}
           </script>
         </Head>
-      ) : (
+      ) : loading ? null : (
         <Head>
           <title>Job not found | SSN Corporation</title>
           <meta name="robots" content="noindex" />
@@ -598,9 +629,19 @@ function JobDetail() {
         </>
       )}
 
-      {!job && (
+      {loading && (
+        <div className="flex justify-center items-center min-h-screen">
+          <div className="w-12 h-12 border-4 border-yellow-500 border-t-transparent rounded-full animate-spin" />
+        </div>
+      )}
+
+      {!job && !loading && (
         <div className="flex flex-col items-center justify-center min-h-screen gap-4 px-4">
-          <p className="text-gray-500 text-lg">Job not found.</p>
+          <p className="text-gray-500 text-lg">
+            {fetched?.failed
+              ? "Couldn't load this job. Please refresh the page."
+              : "Job not found."}
+          </p>
           <Link
             to="/career"
             className="text-yellow-500 hover:underline text-sm"

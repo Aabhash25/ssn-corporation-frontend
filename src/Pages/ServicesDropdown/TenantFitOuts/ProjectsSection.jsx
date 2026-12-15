@@ -62,6 +62,8 @@ const ProjectsSection = () => {
                   {project.images && project.images.length > 0 && (
                     <div className="relative h-48 overflow-hidden">
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={project.images[0].image}
                         alt={project.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
