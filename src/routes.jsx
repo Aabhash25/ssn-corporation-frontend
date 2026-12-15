@@ -1,4 +1,5 @@
 import Layout from "./Layout";
+import RouteError from "./components/RouteError";
 import HomePage from "./Pages/HomePage";
 import Quote from "./components/Quote";
 import NotAvailable from "./components/NotAvailable";
@@ -202,6 +203,7 @@ export const routes = [
   {
     path: "/",
     element: <Layout />,
+    errorElement: <RouteError />,
     children: [
       // Home
       {
