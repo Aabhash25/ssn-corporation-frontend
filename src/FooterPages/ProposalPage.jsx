@@ -9,18 +9,18 @@ const ProposalPage = () => {
     email: "",
     phone: "",
     company_name: "",
-    company_website: "",
-    project_name: "",
+    // company_website: "",
+    // project_name: "",
     address: "",
     city: "",
-    state: "",
-    zip_code: "",
+    // state: "",
+    // zip_code: "",
     project_owner: "",
     project_description: "",
-    attachment_name: "",
+    // attachment_name: "",
     attachment_file: null,
-    referral_source: "",
-    referred_by: "",
+    // referral_source: "",
+    // referred_by: "",
   });
 
   const [modalOpen, setModalOpen] = useState(false);
@@ -66,18 +66,18 @@ const ProposalPage = () => {
           email: "",
           phone: "",
           company_name: "",
-          company_website: "",
-          project_name: "",
+          // company_website: "",
+          // project_name: "",
           address: "",
           city: "",
-          state: "",
-          zip_code: "",
+          // state: "",
+          // zip_code: "",
           project_owner: "",
           project_description: "",
-          attachment_name: "",
+          // attachment_name: "",
           attachment_file: null,
-          referral_source: "",
-          referred_by: "",
+          // referral_source: "",
+          // referred_by: "",
         });
       } else {
         setModalMessage("Failed to submit. Please try again.");
@@ -182,6 +182,7 @@ const ProposalPage = () => {
             />
           </div>
 
+          {/*
           <div>
             <label className="block font-roboto font-semibold mb-2">
               Company Website
@@ -194,6 +195,7 @@ const ProposalPage = () => {
               className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-orange-400 focus:outline-none transition"
             />
           </div>
+          */}
         </div>
 
         {/* Project Information */}
@@ -202,6 +204,7 @@ const ProposalPage = () => {
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/*
           <div>
             <label className="block font-roboto font-semibold mb-2">
               Project Name
@@ -214,6 +217,7 @@ const ProposalPage = () => {
               className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-orange-400 focus:outline-none transition"
             />
           </div>
+          */}
 
           <div>
             <label className="block font-roboto font-semibold mb-2">
@@ -239,6 +243,7 @@ const ProposalPage = () => {
             />
           </div>
 
+          {/*
           <div>
             <label className="block font-roboto font-semibold mb-2">
               State
@@ -255,7 +260,9 @@ const ProposalPage = () => {
               <option>Virginia</option>
             </select>
           </div>
+          */}
 
+          {/*
           <div>
             <label className="block font-roboto font-semibold mb-2">
               Zip Code
@@ -268,10 +275,11 @@ const ProposalPage = () => {
               className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-orange-400 focus:outline-none transition"
             />
           </div>
+          */}
 
           <div>
             <label className="block font-roboto font-semibold mb-2">
-              Project Owner/Developer *
+              Project Owner/Developer
             </label>
             <input
               type="text"
@@ -279,7 +287,6 @@ const ProposalPage = () => {
               value={formData.project_owner}
               onChange={handleChange}
               className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-orange-400 focus:outline-none transition"
-              required
             />
           </div>
 
@@ -297,8 +304,9 @@ const ProposalPage = () => {
           </div>
         </div>
 
-        {/* Attachment and Referral */}
+        {/* Attachment (referral fields commented out) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-4">
+          {/*
           <div>
             <label className="block font-roboto font-semibold mb-2">
               Attachment Name
@@ -311,6 +319,7 @@ const ProposalPage = () => {
               className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-orange-400 focus:outline-none transition"
             />
           </div>
+          */}
 
           <div>
             <label className="block font-roboto font-semibold mb-2">
@@ -324,6 +333,7 @@ const ProposalPage = () => {
             />
           </div>
 
+          {/*
           <div>
             <label className="block font-roboto font-semibold mb-2">
               How did you hear about us?
@@ -341,6 +351,7 @@ const ProposalPage = () => {
               <option>Other</option>
             </select>
           </div>
+          */}
         </div>
 
         {/* Submit Button with Loading */}
